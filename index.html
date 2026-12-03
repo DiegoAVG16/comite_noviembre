@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS Santo Domingo · Noviembre 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script>
+/*!
+ * Chart.js v4.4.4
+ * https://www.chartjs.org
+ * (c) 2024 Chart.js Contributors
+ * Released under the MIT License
+ */
+!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):(t="undefined"!=typeof globalThis?globalThis:t||self).Chart=e()}(this,(function(){"use strict";var t=Object.freeze({__proto__:null,get Colors(){return Go},get Decimation(){return Qo},get Filler(){return ma},get Legend(){return ya},get SubTitle(){return ka},get Title(){return Ma},get Tooltip(){return Ba}});function e(){}const i=(()=>{let t=0;return()=>t++})();function s(t){return null==t}function n(t){if(Array.isArray&&Array.isArray(t))return!0;const e=Object.prototype.toString.call(t);return"[object"===e.slice(0,7)&&"Array]"===e.slice(-6)}function o(t){return null!==t&&"[object Object]"===Object.prototype.toString.call(t)}function a(t){return("number"==typeof t||t instanceof Number)&&isFinite(+t)}function r(t,e){return a(t)?t:e}function l(t,e){return void 0===t?e:t}const h=(t,e)=>"string"==typeof t&&t.endsWith("%")?parseFloat(t)/100:+t/e,c=(t,e)=>"string"==typeof t&&t.endsWith("%")?parseFloat(t)/100*e:+t;function d(t,e,i){if(t&&"function"==typeof t.call)return t.apply(i,e)}function u(t,e,i,s){let a,r,l;if(n(t))if(r=t.length,s)for(a=r-1;a>=0;a--)e.call(i,t[a],a);else for(a=0;a<r;a++)e.call(i,t[a],a);else if(o(t))for(l=Object.keys(t),r=l.length,a=0;a<r;a++)e.call(i,t[l[a]],l[a])}function f(t,e){let i,s,n,o;if(!t||!e||t.length!==e.length)return!1;for(i=0,s=t.length;i<s;++i)if(n=t[i],o=e[i],n.datasetIndex!==o.datasetIndex||n.index!==o.index)return!1;return!0}function g(t){if(n(t))return t.map(g);if(o(t)){const e=Object.create(null),i=Object.keys(t),s=i.length;let n=0;for(;n<s;++n)e[i[n]]=g(t[i[n]]);return e}return t}function p(t){return-1===["__proto__","prototype","constructor"].indexOf(t)}function m(t,e,i,s){if(!p(t))return;const n=e[t],a=i[t];o(n)&&o(a)?x(n,a,s):e[t]=g(a)}function x(t,e,i){const s=n(e)?e:[e],a=s.length;if(!o(t))return t;const r=(i=i||{}).merger||m;let l;for(let e=0;e<a;++e){if(l=s[e],!o(l))continue;const n=Object.keys(l);for(let e=0,s=n.length;e<s;++e)r(n[e],t,l,i)}return t}function b(t,e){return x(t,e,{merger:_})}function _(t,e,i){if(!p(t))return;const s=e[t],n=i[t];o(s)&&o(n)?b(s,n):Object.prototype.hasOwnProperty.call(e,t)||(e[t]=g(n))}const y={"":t=>t,x:t=>t.x,y:t=>t.y};function v(t){const e=t.split("."),i=[];let s="";for(const t of e)s+=t,s.endsWith("\\")?s=s.slice(0,-1)+".":(i.push(s),s="");return i}function M(t,e){const i=y[e]||(y[e]=function(t){const e=v(t);return t=>{for(const i of e){if(""===i)break;t=t&&t[i]}return t}}(e));return i(t)}function w(t){return t.charAt(0).toUpperCase()+t.slice(1)}const k=t=>void 0!==t,S=t=>"function"==typeof t,P=(t,e)=>{if(t.size!==e.size)return!1;for(const i of t)if(!e.has(i))return!1;return!0};function D(t){return"mouseup"===t.type||"click"===t.type||"contextmenu"===t.type}const C=Math.PI,O=2*C,A=O+C,T=Number.POSITIVE_INFINITY,L=C/180,E=C/2,R=C/4,I=2*C/3,z=Math.log10,F=Math.sign;function V(t,e,i){return Math.abs(t-e)<i}function B(t){const e=Math.round(t);t=V(t,e,t/1e3)?e:t;const i=Math.pow(10,Math.floor(z(t))),s=t/i;return(s<=1?1:s<=2?2:s<=5?5:10)*i}function W(t){const e=[],i=Math.sqrt(t);let s;for(s=1;s<i;s++)t%s==0&&(e.push(s),e.push(t/s));return i===(0|i)&&e.push(i),e.sort(((t,e)=>t-e)).pop(),e}function N(t){return!isNaN(parseFloat(t))&&isFinite(t)}function H(t,e){const i=Math.round(t);return i-e<=t&&i+e>=t}function j(t,e,i){let s,n,o;for(s=0,n=t.length;s<n;s++)o=t[s][i],isNaN(o)||(e.min=Math.min(e.min,o),e.max=Math.max(e.max,o))}function $(t){return t*(C/180)}function Y(t){return t*(180/C)}function U(t){if(!a(t))return;let e=1,i=0;for(;Math.round(t*e)/e!==t;)e*=10,i++;return i}function X(t,e){const i=e.x-t.x,s=e.y-t.y,n=Math.sqrt(i*i+s*s);let o=Math.atan2(s,i);return o<-.5*C&&(o+=O),{angle:o,distance:n}}function q(t,e){return Math.sqrt(Math.pow(e.x-t.x,2)+Math.pow(e.y-t.y,2))}function K(t,e){return(t-e+A)%O-C}function G(t){return(t%O+O)%O}function Z(t,e,i,s){const n=G(t),o=G(e),a=G(i),r=G(o-n),l=G(a-n),h=G(n-o),c=G(n-a);return n===o||n===a||s&&o===a||r>l&&h<c}function J(t,e,i){return Math.max(e,Math.min(i,t))}function Q(t){return J(t,-32768,32767)}function tt(t,e,i,s=1e-6){return t>=Math.min(e,i)-s&&t<=Math.max(e,i)+s}function et(t,e,i){i=i||(i=>t[i]<e);let s,n=t.length-1,o=0;for(;n-o>1;)s=o+n>>1,i(s)?o=s:n=s;return{lo:o,hi:n}}const rt=(t,e,i,s)=>et(t,i,s?s=>{const n=t[s][e];return n<i||n===i&&t[s+1][e]===i}:s=>t[s][e]<i),st=(t,e,i)=>et(t,i,(s=>t[s][e]>=i));function nt(t,e,i){let s=0,n=t.length;for(;s<n&&t[s]<e;)s++;for(;n>s&&t[n-1]>i;)n--;return s>0||n<t.length?t.slice(s,n):t}const ot=["push","pop","shift","splice","unshift"];function at(t,e){t._chartjs?t._chartjs.listeners.push(e):(Object.defineProperty(t,"_chartjs",{configurable:!0,enumerable:!1,value:{listeners:[e]}}),ot.forEach((e=>{const i="_onData"+w(e),s=t[e];Object.defineProperty(t,e,{configurable:!0,enumerable:!1,value(...e){const n=s.apply(this,e);return t._chartjs.listeners.forEach((t=>{"function"==typeof t[i]&&t[i](...e)})),n}})})))}class xt{constructor(){this._request=null,this._charts=new Map,this._running=!1,this._lastDate=void 0}_notify(t,e,i,s){const n=e.listeners[s],o=e.duration;n.forEach((s=>s({chart:t,initial:e.initial,numSteps:o,currentStep:Math.min(i-e.start,o)})))}_refresh(){this._request||(this._running=!0,this._request=ht.call(window,(()=>{this._update(),this._request=null,this._running&&this._refresh()})))}_update(t=Date.now()){let e=0;this._charts.forEach(((i,s)=>{if(!i.running||!i.items.length)return;const n=i.items;let o,a=n.length-1,r=!1;for(;a>=0;--a)o=n[a],o._active?(o._total>i.duration&&(i.duration=o._total),o.tick(t),r=!0):(n[a]=n[n.length-1],n.pop());r&&(s.draw(),this._notify(s,i,t,"progress")),n.length||(i.running=!1,this._notify(s,i,t,"complete"),i.initial=!1),e+=n.length})),this._lastDate=t,0===e&&(this._running=!1)}_getAnims(t){const e=this._charts;let i=e.get(t);return i||(i={running:!1,initial:!0,items:[],listeners:{complete:[],progress:[]}},e.set(t,i)),i}listen(t,e,i){this._getAnims(t).listeners[e].push(i)}add(t,e){e&&e.length&&this._getAnims(t).items.push(...e)}has(t){return this._getAnims(t).items.length>0}start(t){const e=this._charts.get(t);e&&(e.running=!0,e.start=Date.now(),e.duration=e.items.reduce(((t,e)=>Math.max(t,e._duration)),0),this._refresh())}running(t){if(!this._running)return!1;const e=this._charts.get(t);return!!(e&&e.running&&e.items.length)}stop(t){const e=this._charts.get(t);if(!e||!e.items.length)return;const i=e.items;let s=i.length-1;for(;s>=0;--s)i[s].cancel();e.items=[],this._notify(t,e,Date.now(),"complete")}remove(t){return this._charts.delete(t)}}var bt=new xt;
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root{
+    --bg:#0c1322;
+    --bg-page:#070b14;
+    --card:#111b2e;
+    --card-2:#162238;
+    --border:rgba(148,163,184,.14);
+    --border-strong:rgba(148,163,184,.24);
+    --navy:#f1f5f9;
+    --navy-2:#38bdf8;
+    --navy-solid:#111c33;
+    --text:#e2e8f0;
+    --text-dim:#94a3b8;
+    --text-faint:#64748b;
+    --blue:#0ea5e9;
+    --blue-soft:rgba(14,165,233,.15);
+    --teal:#10b981;
+    --teal-bg:rgba(16,185,129,.14);
+    --amber:#f59e0b;
+    --amber-bg:rgba(245,158,11,.14);
+    --red:#ef4444;
+    --red-bg:rgba(239,68,68,.14);
+    --violet:#8b5cf6;
+    --violet-bg:rgba(139,92,246,.14);
+    --purple:#a855f7;
+    --radius:14px;
+    --shadow:0 10px 26px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:radial-gradient(circle at 15% 0%, #101c36 0%, var(--bg-page) 58%);
+    color:var(--text);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+    min-height:100vh;
+  }
+  .num{font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums;}
+  .serif{font-family:'Source Serif 4', Georgia, serif;}
+
+  .shell{max-width:1220px; margin:0 auto; padding:28px 24px 80px;}
+
+  header{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:24px; flex-wrap:wrap;
+    padding-bottom:22px; margin-bottom:22px;
+    border-bottom:1px solid var(--border);
+  }
+  header h1{
+    font-family:'Source Serif 4', Georgia, serif;
+    font-size:28px; font-weight:700; margin:0 0 6px; letter-spacing:-.01em; color:var(--navy);
+  }
+  header p{margin:0; color:var(--text-dim); font-size:14.5px; max-width:640px;}
+  .badge-row{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+  .badge{
+    font-size:12px; font-weight:600; padding:6px 12px; border-radius:99px;
+    border:1px solid var(--border-strong); color:var(--text-dim); background:var(--card);
+    white-space:nowrap;
+  }
+  .badge.live{color:#34d399; border-color:rgba(16,185,129,.35); background:var(--teal-bg);}
+  .badge.live::before{content:"●"; margin-right:6px; font-size:8px; vertical-align:1px;}
+
+  .exec{
+    background:var(--bg);
+    border:1px solid var(--border); border-radius:var(--radius);
+    padding:24px 26px; margin-bottom:22px;
+    box-shadow:var(--shadow);
+  }
+  .kpi-grid{
+    display:grid; grid-template-columns:repeat(6, 1fr); gap:12px;
+  }
+  .kpi-card{
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:16px 14px; cursor:pointer; transition:border-color .15s, transform .15s, box-shadow .15s, background .15s;
+  }
+  .kpi-card:hover{border-color:var(--blue); background:var(--card-2); transform:translateY(-2px); box-shadow:var(--shadow);}
+  .kpi-card .tag{font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; margin-bottom:10px;}
+  .kpi-card .big{font-size:23px; font-weight:800; letter-spacing:-.01em; color:var(--navy);}
+  .kpi-card .sub{font-size:11.5px; color:var(--text-dim); margin-top:5px; line-height:1.3;}
+  .kpi-card.c-blue .tag{color:#38bdf8;}
+  .kpi-card.c-teal .tag{color:#34d399;}
+  .kpi-card.c-amber .tag{color:#fbbf24;}
+  .kpi-card.c-red .tag{color:#f87171;}
+  .kpi-card.c-violet .tag,
+  .kpi-card.c-obracivil .tag{color:#a78bfa;}
+
+  .tabs{
+    display:flex; gap:6px; margin-bottom:20px; flex-wrap:wrap;
+    border-bottom:1px solid var(--border); padding-bottom:0;
+  }
+  .tab-btn{
+    background:transparent; border:none; color:var(--text-dim);
+    font-family:inherit; font-size:14px; font-weight:600;
+    padding:12px 14px; cursor:pointer; border-bottom:2px solid transparent;
+    display:flex; align-items:center; gap:8px; transition:color .15s, border-color .15s;
+  }
+  .tab-btn .dot{width:7px; height:7px; border-radius:99px; background:var(--text-faint);}
+  .tab-btn:hover{color:var(--navy);}
+  .tab-btn.active{color:var(--navy); border-color:#38bdf8;}
+  .tab-btn.active .dot{background:#38bdf8; box-shadow:0 0 8px #38bdf8;}
+
+  .panel{display:none; animation:fade .25s ease;}
+  .panel.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+  .arista-head{margin-bottom:18px;}
+  .arista-head .eyebrow{font-size:12px; font-weight:700; color:#38bdf8; text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px;}
+  .arista-head h2{font-family:'Source Serif 4', Georgia, serif; font-size:23px; margin:0 0 8px; font-weight:700; letter-spacing:-.01em; color:var(--navy);}
+  .arista-head .lead{color:var(--text-dim); font-size:14.5px; margin:0; max-width:760px;}
+
+  .grid-2{display:grid; grid-template-columns:1.3fr 1fr; gap:16px; margin-bottom:16px;}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:16px;}
+  .card{
+    background:var(--bg); border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px 20px; box-shadow:var(--shadow);
+  }
+  .card h3{font-size:14px; margin:0 0 3px; font-weight:700; color:var(--navy);}
+  .card .card-sub{font-size:12.5px; color:var(--text-dim); margin:0 0 14px;}
+  .chart-wrap{position:relative; width:100%;}
+
+  .mini-kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px;}
+  .mini-kpi{
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:14px 16px;
+  }
+  .mini-kpi .lbl{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--text-dim); margin-bottom:6px;}
+  .mini-kpi .val{font-size:22px; font-weight:800; color:var(--navy);}
+  .mini-kpi .val small{font-size:13px; font-weight:600; color:var(--text-dim); margin-left:4px;}
+
+  .ps-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .ps-card{border-radius:var(--radius); padding:18px 20px; border:1px solid var(--border); background:var(--card);}
+  .ps-card.problem{border-left:3px solid var(--amber); background:linear-gradient(90deg, rgba(245,158,11,.08) 0%, var(--card) 45%);}
+  .ps-card.solution{border-left:3px solid var(--teal); background:linear-gradient(90deg, rgba(16,185,129,.08) 0%, var(--card) 45%);}
+  .ps-card .ps-label{font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:9px;}
+  .ps-card.problem .ps-label{color:#fbbf24;}
+  .ps-card.solution .ps-label{color:#34d399;}
+  .ps-card p{margin:0; font-size:14px; color:var(--text); line-height:1.6;}
+
+  .insight-box{
+    margin-top:14px; padding:16px 20px; border-radius:12px;
+    background:var(--card); border:1px solid rgba(56,189,248,.28);
+    font-size:13.5px; color:#cbd5e1; line-height:1.6;
+  }
+  .insight-box b{color:#38bdf8;}
+
+  .filter-row{display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;}
+  .filter-btn{
+    background:var(--card); border:1px solid var(--border-strong); color:var(--text-dim);
+    font-family:inherit; font-size:12.5px; font-weight:600; padding:7px 14px;
+    border-radius:99px; cursor:pointer; transition:all .15s;
+  }
+  .filter-btn:hover{border-color:#38bdf8; color:var(--navy);}
+  .filter-btn.active[data-f="todas"]{background:var(--blue-soft); border-color:#38bdf8; color:#7dd3fc;}
+  .filter-btn.active[data-f="optimas"]{background:var(--teal-bg); border-color:var(--teal); color:#6ee7b7;}
+  .filter-btn.active[data-f="alertas"]{background:var(--amber-bg); border-color:var(--amber); color:#fcd34d;}
+  .filter-btn.active[data-f="criticas"]{background:var(--red-bg); border-color:var(--red); color:#fca5a5;}
+
+  .timeline-cols{display:grid; grid-template-columns:1fr; gap:20px;}
+  .tl-item{position:relative; padding-left:20px; padding-bottom:16px; border-left:2px solid var(--border-strong);}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:""; position:absolute; left:-6px; top:2px; width:10px; height:10px; border-radius:99px; background:#38bdf8; border:2px solid var(--bg);}
+  .tl-item .tl-date{font-size:11.5px; font-weight:700; color:#38bdf8; font-family:'IBM Plex Mono',monospace;}
+  .tl-item .tl-body{font-size:13.5px; color:var(--text); margin:3px 0 4px;}
+  .tl-item .tl-meta{font-size:11.5px; color:var(--text-dim);}
+
+  table.simple{width:100%; border-collapse:collapse; font-size:13px;}
+  table.simple th{
+    text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.04em;
+    color:var(--text-dim); font-weight:700; padding:8px 10px; border-bottom:1px solid var(--border-strong);
+  }
+  table.simple td{padding:9px 10px; border-bottom:1px solid var(--border); color:var(--text);}
+  table.simple tr:last-child td{border-bottom:none;}
+  table.simple td.mono{font-family:'IBM Plex Mono',monospace; color:#38bdf8; font-size:12px;}
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .work-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .work-card h3 {
+    font-size: 14.5px;
+    margin: 0 0 4px;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .work-card p {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin: 0 0 10px;
+  }
+  .work-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform .2s, filter .2s;
+  }
+  .work-card img:hover {
+    transform: scale(1.01);
+    filter: brightness(1.06);
+  }
+
+  #imageModal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(2, 6, 15, 0.88);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  #imageModal img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.65);
+    cursor: default;
+  }
+  #imageModal .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: #f8fafc;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  footer{margin-top:36px; padding-top:18px; border-top:1px solid var(--border); color:var(--text-dim); font-size:12.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;}
+
+  @media (max-width:1100px){
+    .kpi-grid{grid-template-columns:repeat(3,1fr);}
+  }
+  @media (max-width:700px){
+    .kpi-grid{grid-template-columns:repeat(2,1fr);}
+    .mini-kpis{grid-template-columns:repeat(2,1fr);}
+    .work-grid {grid-template-columns: 1fr;}
+    header{align-items:flex-start;}
+  }
+
+  .route-status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  .status-bar{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px 20px;text-align:left;color:#fff;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:.18s transform,.18s filter,.18s box-shadow}
+  .status-bar:hover,.status-bar.selected,.status-bar.active{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 0 0 2px rgba(255,255,255,.35),0 10px 24px rgba(0,0,0,.4)}
+  .status-bar span{font-weight:700;font-size:14px;grid-column:1}
+  .status-bar i{display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:8px}
+  .status-bar strong{font:800 28px 'IBM Plex Mono',monospace;grid-column:2;grid-row:1/3}
+  .status-bar small{grid-column:1;font-size:12px;opacity:.9;margin-top:3px}
+  .status-bar.opt{background:linear-gradient(135deg,#059669 0%,#10b981 100%)}
+  .status-bar.alert{background:linear-gradient(135deg,#d97706 0%,#f59e0b 100%)}
+  .status-bar.crit{background:linear-gradient(135deg,#dc2626 0%,#ef4444 100%)}
+  .operator-note{margin-top:16px}
+  @media(max-width:700px){.route-status-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header>
+    <div>
+      <h1>TS Santo Domingo</h1>
+      <p>Presentación Comité.</p>
+    </div>
+    <div class="badge-row">
+      <span class="badge live">Noviembre 2026</span>
+      <span class="badge">Última actualización: 30/11</span>
+    </div>
+  </header>
+
+  <section class="exec">
+    <div class="kpi-grid">
+      <div class="kpi-card c-teal" onclick="goTab('construccion')" style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 90px;">
+        <div class="tag" style="font-size: 22px; font-weight: bold;">Construcción</div>
+      </div>
+
+      <div class="kpi-card c-amber" onclick="goTab('interurbana')" style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 90px;">
+        <div class="tag" style="font-size: 22px; font-weight: bold;">Interurbano</div>
+      </div>
+
+      <div class="kpi-card c-blue" onclick="goTab('soporte')" style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 90px;">
+        <div class="tag" style="font-size: 22px; font-weight: bold;">Soporte</div>
+      </div>
+
+      <div class="kpi-card c-red" onclick="goTab('analisis')" style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 90px;">
+        <div class="tag" style="font-size: 22px; font-weight: bold;">Retiros</div>
+      </div>
+
+      <div class="kpi-card c-obracivil" onclick="goTab('obracivil')" style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 90px;">
+        <div class="tag" style="font-size: 22px; font-weight: bold;">Obra Civil</div>
+      </div>
+
+      <div class="kpi-card c-blue" onclick="goTab('ttg')" style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 90px;">
+        <div class="tag" style="font-size: 22px; font-weight: bold;">% Cumplimiento TTG</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pestañas de Navegación -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="construccion" onclick="goTab('construccion')"><span class="dot"></span>Construcción</button>
+    <button class="tab-btn" data-tab="interurbana" onclick="goTab('interurbana')"><span class="dot"></span>Red Interurbana</button>
+    <button class="tab-btn" data-tab="soporte" onclick="goTab('soporte')"><span class="dot"></span>Soporte y Casos</button>
+    <button class="tab-btn" data-tab="analisis" onclick="goTab('analisis')"><span class="dot"></span>Análisis Retiros</button>
+    <button class="tab-btn" data-tab="obracivil" onclick="goTab('obracivil')"><span class="dot"></span>Obra Civil</button>
+    <button class="tab-btn" data-tab="ttg" onclick="goTab('ttg')"><span class="dot"></span>TTG</button>
+  </div>
+
+  <!-- ================= TAB 1 · CONSTRUCCIÓN ================= -->
+  <section class="panel active" id="panel-construccion">
+    <div class="arista-head">
+      <div class="eyebrow">Arista 1</div>
+      <h2>Construcción</h2>
+      <p class="lead">9 rutas trabajadas en el mes liberaron 61 cajas de distribución.</p>
+    </div>
+
+    <div class="mini-kpis" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+      <div class="mini-kpi" style="text-align: center;"><div class="lbl">Total rutas</div><div class="val num">9</div></div>
+      <div class="mini-kpi" style="text-align: center;"><div class="lbl">Cajas liberadas</div><div class="val num">60</div></div>
+      <div class="mini-kpi" style="text-align: center;"><div class="lbl">Pendientes</div><div class="val num" style="color:#34d399">0</div></div>
+      <div class="mini-kpi" style="text-align: center;"><div class="lbl">% Avance</div><div class="val num" style="color:#34d399">100.0%</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Distribución por categoría / motivo</h3>
+        <p class="card-sub">Cajas liberadas: saturación vs. ampliación de cobertura</p>
+        <div class="chart-wrap" style="height:260px;"><canvas id="chartConstruccionBar"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Avance por estado</h3>
+        <p class="card-sub">60 de 80 cajas planificadas</p>
+        <div class="chart-wrap" style="height:260px;"><canvas id="chartConstruccionDonut"></canvas></div>
+      </div>
+    </div>
+
+    <div class="mini-kpis" style="grid-template-columns: repeat(5, 1fr); margin-top: 16px;">
+      <div class="mini-kpi" style="text-align: center;">
+        <div class="lbl">Saturación</div>
+        <div class="val num" style="color: #fbbf24">0.1%</div>
+      </div>
+      <div class="mini-kpi" style="text-align: center;">
+        <div class="lbl">Splitters liberados</div>
+        <div class="val num" style="color: #38bdf8">77</div>
+      </div>
+      <div class="mini-kpi" style="text-align: center;">
+        <div class="lbl">Puertos liberados</div>
+        <div class="val num" style="color: #34d399">616</div>
+      </div>
+      <div class="mini-kpi" style="text-align: center;">
+        <div class="lbl">Instalaciones NL + EN</div>
+        <div class="val num" style="color: #c084fc">760</div>
+      </div>
+      <div class="mini-kpi" style="text-align: center;">
+        <div class="lbl">Relación vs Instalaciones</div>
+        <div class="val num" style="color: #38bdf8">0.81</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 16px; margin-bottom: 16px; text-align: center;">
+      <h3>Análisis de Cobertura y Saturación Técnica</h3>
+      <img src="satura_nov.jpeg" alt="Cobertura Netlife Técnica" style="width: 100%; max-width: 520px; height: 260px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; transition: transform .2s, filter .2s;" onclick="openModal('satura_nov.jpeg')" onmouseover="this.style.transform='scale(1.01)';this.style.filter='brightness(1.06)';" onmouseout="this.style.transform='scale(1)';this.style.filter='brightness(1)';">
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="ps-grid">
+        <div class="ps-card problem">
+          <div class="ps-label">Saturación</div>
+          <p>Diferentes sectores con pocos puertos disponibles por la demanda de instalaciones principalmente Ecuanet, sectores rurales Maicito-El Carmen, La Flecha-San Jacinto de Búa y La Concordia.</p>
+        </div>
+        <div class="ps-card solution">
+          <div class="ps-label">Despliegue</div>
+          <p>Construcción y liberación de cajas ampliando capacidad y optimizando el rendimiento de la infraestructura actual, ampliación de cobertura STO-230102-EDIF.METROPOLI_STO_DGO_1.</p>
+        </div>
+      </div>
+
+      <div class="ps-grid">
+        <div class="ps-card problem">
+          <div class="ps-label">Migración olt´s Colegio Técnico</div>
+          <p>Tendido fo enlace principal olt-coltec-hd, inventario construcción odfs de ruta y reflejos por estandarización de nodo.</p>
+        </div>
+        <div class="ps-card solution">
+          <div class="ps-label">Soporte 144H</div>
+          <p>Atención de soportes por cortes de ruta 144H, migración de clientes por saturación.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <b>Objetivo:</b> Mantener saturación ≤0.1%, evitar al máximo rechazos de instalaciones por saturación o cobertura. Trabajo conjunto entre la TS y MD para ampliar cobertura y evitar cancelaciones.
+    </div>
+  </section>
+
+  <!-- ================= TAB 2 · INTERURBANA ================= -->
+  <section class="panel" id="panel-interurbana">
+    <div class="arista-head">
+      <div class="eyebrow">Arista 2</div>
+      <h2>Red troncal interurbana</h2>
+      <p class="lead">32 rutas evaluadas por disponibilidad de hilos (corte 30/11/2026): Santo Domingo - La Concordia (4.17%) y Valle Hermoso - Los Bancos (2.08%) concentran las alertas críticas del mes.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3>Disponibilidad de hilos por ruta troncal (%)</h3>
+      <div class="route-status-grid" id="routeStatusGrid">
+        <button class="status-bar opt" data-status="optimas" onclick="showRoutes('optimas')"><span><i></i>Óptimas</span><strong>75.0%</strong><small>24 rutas</small></button>
+        <button class="status-bar alert" data-status="alertas" onclick="showRoutes('alertas')"><span><i></i>Alertas</span><strong>21.9%</strong><small>7 rutas</small></button>
+        <button class="status-bar crit" data-status="criticas" onclick="showRoutes('criticas')"><span><i></i>Críticas</span><strong>3.1%</strong><small>1 ruta</small></button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3>Detalle de disponibilidad por ruta</h3>
+      <div class="filter-row" id="filterRow">
+        <button class="filter-btn active" data-f="todas">Todas las rutas (32)</button>
+        <button class="filter-btn" data-f="optimas">Óptimas</button>
+        <button class="filter-btn" data-f="alertas">Alertas</button>
+        <button class="filter-btn" data-f="criticas">Críticas</button>
+      </div>
+      <div class="chart-wrap" id="interurbanaChartWrap" style="height:680px;">
+        <canvas id="chartInterurbana"></canvas>
+      </div>
+    </div>
+
+    <div class="ps-grid" style="margin-bottom:16px;">
+      <div class="ps-card problem">
+        <div class="ps-label">Resumen</div>
+        <p>En rutas de 48 hilos destaca la degradación crítica en Valle Hermoso - Los Bancos (2.08%, 1 hilo libre) y Santo Domingo - La Concordia (4.17%, 2 hilos libres), frente a rutas óptimas como Pedro Vicente - Las Golondrinas y Pacto - Apuela (87.50%, 42 hilos libres). En rutas de 24 hilos destaca El Carmen - Pedernales Telconet 24H en estado crítico (12.50%, 3 hilos libres) y Los Bancos - Pedro Vicente M. (58.33%, 14 hilos libres).</p>
+      </div>
+      <div class="ps-card solution">
+        <div class="ps-label">Recomendación</div>
+        <p>Priorizar de inmediato las rutas críticas (Valle Hermoso - Los Bancos, Santo Domingo - La Concordia y El Carmen - Pedernales Telconet 24H) y atender las rutas en alerta (Tandapi - Santo Domingo al 20.83%, Santo Domingo - Patricia Pilar BCK y El Carmen - La Bramadora al 25.00%, Santo Domingo - Patricia Pilar Main al 29.17%, Santo Domingo - Los Bancos al 33.33% y El Carmen - Flavio Alfaro al 37.50%), dando seguimiento a la tarea SISRED 65276 y coordinando cuadrillas STO PROV.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Cronograma de trabajos de red — noviembre 2026</h3>
+      <p class="card-sub">Recuperación de hilos, seguimiento SISRED y cierre de evaluación al 30/11/2026</p>
+      <div class="timeline-cols">
+        <div>
+          <div class="tl-item">
+            <div class="tl-date">06 / NOV</div>
+            <div class="tl-body">Recuperación de hilos FOI Santo Domingo-La Concordia</div>
+            <div class="tl-meta">5 hilos recuperados-SISRED 73781</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">14 / NOV</div>
+            <div class="tl-body">Soporte La Concordia-Mendoza</div>
+            <div class="tl-meta">Caso 20261114-0223B</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">28 / NOV</div>
+            <div class="tl-body">Soporte FOI Santo Domingo-Tandapi</div>
+            <div class="tl-meta">Caso 20261128-0210B</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- ================= TAB 3 · SOPORTE ================= -->
+  <section class="panel" id="panel-soporte">
+    <div class="arista-head">
+      <div class="eyebrow">Arista 3</div>
+      <h2>Soporte y atención de casos</h2>
+      <p class="lead">1272 casos gestionados en noviembre. El cierre en menos de 4 horas mejoró en NL y EN en relación al 87.67% de octubre</p>
+    </div>
+
+    <div class="mini-kpis">
+      <div class="mini-kpi"><div class="lbl">Casos NL</div><div class="val num">552 <small style="color:#34d399">43.39%</small></div></div>
+      <div class="mini-kpi"><div class="lbl">Casos EN</div><div class="val num">543 <small style="color:#34d399">42.68%</small></div></div>
+      <div class="mini-kpi"><div class="lbl">Casos TN</div><div class="val num">177 <small style="color:#fbbf24">13.91%</small></div></div>
+      <div class="mini-kpi"><div class="lbl">Total casos</div><div class="val num">1272</div></div>
+    </div>
+
+    <div class="grid-2" style="grid-template-columns: 1fr 1.35fr;">
+      <div class="card">
+        <h3>% cierre en menos de 4 horas por categoría</h3>
+        <p class="card-sub">Promedio ponderado del mes: 88.8%</p>
+        <div class="chart-wrap" style="height:340px"><canvas id="chartSoporteCierre"></canvas></div>
+      </div>
+
+      <div class="card">
+        <h3>Casos vs Cancelaciones</h3>
+        <p class="card-sub">Distribución por motivo y tipo de gestión (Voluntaria, Administrativa, Transaccional)</p>
+        <div class="chart-wrap" style="height:340px"><canvas id="chartCasosCancelaciones"></canvas></div>
+      </div>
+    </div>
+
+    <div class="mini-kpis" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 16px;">
+      <div class="mini-kpi"><div class="lbl">Revisitas</div><div class="val num" style="color:#38bdf8">16.61%</div></div>
+      <div class="mini-kpi"><div class="lbl">Soportes vs clientes activos</div><div class="val num" style="color:#fbbf24">2.58%</div></div>
+      <div class="mini-kpi"><div class="lbl">Casos mal aperturados</div><div class="val num" style="color:#a78bfa">27.37%</div></div>
+    </div>
+
+    <div class="card" style="margin-top: 16px; margin-bottom: 16px;">
+      <h3>Análisis Revisitas · Hipótesis Cierre</h3>
+      <p class="card-sub">Cantidad de casos (#CASOS) por hipótesis de cierre en revisitas</p>
+      <div class="chart-wrap" style="height:440px"><canvas id="chartRevisitasHipotesis"></canvas></div>
+    </div>
+  </section>
+
+  <<!-- ================= TAB 4 · ANÁLISIS RETIROS ================= -->
+  <section class="panel" id="panel-analisis">
+    <div class="arista-head">
+      <div class="eyebrow">Análisis</div>
+      <h2>Instalaciones vs. Cancelaciones</h2>
+      <p class="lead">Lectura comparativa del desempeño de instalaciones y cancelaciones registradas por empresa durante noviembre 2026.</p>
+    </div>
+
+    <div class="mini-kpis" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 16px;">
+      <div class="mini-kpi" style="text-align: center;">
+        <div class="lbl">Total clientes activos NL</div>
+        <div class="val num" style="color:#38bdf8">15206</div>
+      </div>
+      <div class="mini-kpi" style="text-align: center;">
+        <div class="lbl">Total clientes activos EC</div>
+        <div class="val num" style="color:#34d399">15777</div>
+      </div>
+      <div class="mini-kpi" style="text-align: center;">
+        <div class="lbl">Total clientes activos TN</div>
+        <div class="val num" style="color:#a78bfa">1532</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Instalaciones vs. Cancelaciones por empresa (noviembre 2026)</h3>
+      <p class="card-sub">Las cancelaciones se muestran en rojo para facilitar la lectura del saldo operativo.</p>
+      <div class="chart-wrap" style="height:330px"><canvas id="chartOperadores"></canvas></div>
+    </div>
+
+    <div class="grid-3 operator-note">
+      <div class="mini-kpi"><div class="lbl">Megadatos · saldo neto</div><div class="val num" style="color:#34d399">85</div></div>
+      <div class="mini-kpi"><div class="lbl">Ecuanet · saldo neto</div><div class="val num" style="color:#34d399">224</div></div>
+      <div class="mini-kpi"><div class="lbl">Telconet · saldo neto</div><div class="val num" style="color:#34d399">0</div></div>
+    </div>
+
+    <div class="ps-grid" style="margin-top:16px;">
+      <div class="ps-card problem">
+        <div class="ps-label">Resumen</div>
+        <p>Ecuanet concentra el mayor volumen de instalaciones y también el mayor número absoluto de cancelaciones.</p>
+      </div>
+      <div class="ps-card solution">
+        <div class="ps-label">Recomendación</div>
+        <p>Establecer una alerta conjunta entre Soporte, Construcción e Interurbanos para anticipar incidencias en la red y atenderlas previo a la afectación del servicio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 5 · OBRA CIVIL ================= -->
+  <section class="panel" id="panel-obracivil">
+    <div class="arista-head">
+      <div class="eyebrow">Infraestructura</div>
+      <h2>Obra Civil</h2>
+      <p class="lead">Trabajos princiaples ejecutados y reportes fotográficos de obra civil durante noviembre 2026.</p>
+    </div>
+
+    <div class="mini-kpis">
+      <div class="mini-kpi"><div class="lbl">Tareas asignadas</div><div class="val num">96</div></div>
+      <div class="mini-kpi"><div class="lbl">Tareas finalizadas</div><div class="val num" style="color:#34d399">96</div></div>
+      <div class="mini-kpi"><div class="lbl">Tareas pendientes</div><div class="val num">0</div></div>
+      <div class="mini-kpi"><div class="lbl">Cumplimiento</div><div class="val num" style="color:#34d399">100%</div></div>
+    </div>
+
+    <div class="work-grid">
+      <div class="work-card">
+        <h3>1. Instalación de tubo de escape generador</h3>
+        <p>Nodo San Jacinto de Bua.</p>
+        <img src="sanjacinto.jpeg" alt="Proyecto Soterrado Av Las Delicias" onclick="openModal('sanjacinto.jpeg')">
+      </div>
+
+      <div class="work-card">
+        <h3>2. Instalación de tubo de escape generador</h3>
+        <p>Nodo 3 de Julio.</p>
+        <img src="3dejulio.jpeg" alt="Muro Nodo Luz de América" onclick="openModal('3dejulio.jpeg')">
+      </div>
+
+      <div class="work-card">
+        <h3>3. Instalación de tubo de escape generador</h3>
+        <p>Nodo Santa María de Toachi.</p>
+        <img src="santamaria.jpeg" alt="Muro Nodo Valle Hermoso" onclick="openModal('santamaria.jpeg')">
+      </div>
+
+      
+    </div>
+  </section>
+
+  <!-- ================= TAB 6 · TTG ================= -->
+  <section class="panel" id="panel-ttg">
+    <div class="arista-head">
+      <div class="eyebrow">Gestión Técnica</div>
+      <h2>TTG</h2>
+      <p class="lead">Histograma de porcentaje de KPI y cumplimiento por tipo de cuadrilla.</p>
+    </div>
+
+    <div class="card" style="margin-top: 16px; margin-bottom: 16px; text-align: center;">
+      <h3>Porcentaje de Cumplimiento por Tipo de Cuadrilla</h3>
+      <img src="ttg_nov.jpeg" alt="Porcentaje de Cumplimiento por Tipo de Cuadrilla" style="width: 100%; max-width: 850px; height: auto; object-fit: contain; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; transition: transform .2s, filter .2s;" onclick="openModal('ttg_nov.jpeg')" onmouseover="this.style.transform='scale(1.01)';this.style.filter='brightness(1.06)';" onmouseout="this.style.transform='scale(1)';this.style.filter='brightness(1)';">
+    </div>
+  </section>
+
+  <footer>
+    <span>TS Santo Domingo</span>
+    <span>Reporte operativo de Construcción, Interurbana, Soporte, Retiros, Obra Civil, TTG — noviembre 2026</span>
+  </footer>
+
+</div>
+
+<!-- Modal flotante para ampliar imágenes -->
+<div id="imageModal" onclick="closeModal()">
+  <span class="close-btn">×</span>
+  <img id="modalImg" alt="Imagen ampliada">
+</div>
+
+<script>
+Chart.defaults.color = '#94a3b8';
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.14)';
+Chart.defaults.plugins.tooltip.backgroundColor = '#0f172a';
+Chart.defaults.plugins.tooltip.titleColor = '#f8fafc';
+Chart.defaults.plugins.tooltip.bodyColor = '#cbd5e1';
+Chart.defaults.plugins.tooltip.borderColor = 'rgba(148, 163, 184, 0.25)';
+Chart.defaults.plugins.tooltip.borderWidth = 1;
+Chart.defaults.plugins.tooltip.padding = 10;
+Chart.defaults.plugins.tooltip.cornerRadius = 8;
+Chart.defaults.plugins.tooltip.displayColors = false;
+
+const COLORS = {
+  blue:'#38bdf8',
+  teal:'#10b981',
+  amber:'#f59e0b',
+  red:'#ef4444',
+  violet:'#8b5cf6',
+  navy:'#0284c7',
+  grid:'rgba(148, 163, 184, 0.12)'
+};
+
+function gridOpt(){
+  return {
+    grid:{ color: COLORS.grid, drawTicks:false },
+    ticks:{ color:'#94a3b8' },
+    border:{ display:false }
+  };
+}
+
+const charts = {};
+
+function initConstruccion(){
+  if (charts.constrBar) return;
+  charts.constrBar = new Chart(document.getElementById('chartConstruccionBar'), {
+    type:'bar',
+    data:{
+      labels:['Saturación','Cobertura'],
+      datasets:[{ data:[55,5], backgroundColor:[COLORS.blue, COLORS.navy], borderRadius:6, maxBarThickness:70 }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${c.raw} cajas`}} },
+      scales:{ y:{ beginAtZero:true, ...gridOpt() }, x:{ grid:{display:false}, ticks:{color:'#e2e8f0', font:{weight:600}}, border:{display:false} } }
+    }
+  });
+
+  charts.constrDonut = new Chart(document.getElementById('chartConstruccionDonut'), {
+    type:'doughnut',
+    data:{
+      labels:['Liberadas / completadas','Pendientes'],
+      datasets:[{ data:[81,0], backgroundColor:[COLORS.teal, COLORS.amber], borderWidth:2, borderColor:'#0c1322' }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false, cutout:'72%',
+      plugins:{ legend:{ position:'bottom', labels:{ boxWidth:10, boxHeight:10, padding:16, color:'#94a3b8' } } }
+    }
+  });
+}
+
+const RUTAS = [
+  // Rutas 24 hilos (14)
+  {n:'Santo Domingo – Los Bancos', v:33.33, e:'alertas', dist:61.7, hilos:8},
+  {n:'Santo Domingo – El Carmen (24H)', v:50.00, e:'optimas', dist:38.3, hilos:12},
+  {n:'Santo Domingo – Chiriboga', v:50.00, e:'optimas', dist:99.7, hilos:12},
+  {n:'Santo Domingo – Patricia Pilar Main', v:29.17, e:'alertas', dist:49.8, hilos:7},
+  {n:'Los Bancos – Pedro Vicente M.', v:58.33, e:'optimas', dist:23.5, hilos:14},
+  {n:'Tandapi – Aloag', v:45.83, e:'optimas', dist:39.6, hilos:11},
+  {n:'Tandapi – Santo Domingo', v:20.83, e:'alertas', dist:57.7, hilos:5},
+  {n:'La Concordia – El Carmen', v:41.67, e:'optimas', dist:64.5, hilos:10},
+  {n:'La Concordia – La Unión', v:41.67, e:'optimas', dist:17.7, hilos:10},
+  {n:'El Carmen – Flavio Alfaro', v:37.50, e:'alertas', dist:73.5, hilos:9},
+  {n:'El Carmen – Pedernales Telconet 24H', v:12.50, e:'criticas', dist:97.0, hilos:3},
+  {n:'El Carmen – La Bramadora', v:25.00, e:'alertas', dist:32.3, hilos:6},
+  {n:'Puerto Quito – La Concordia', v:54.17, e:'optimas', dist:33.8, hilos:13},
+  {n:'Puerto Quito – Pedro Vicente', v:45.83, e:'optimas', dist:27.6, hilos:11},
+
+  // Rutas 48 hilos (18)
+  {n:'Nuevo Israel – San Jacinto', v:64.58, e:'optimas', dist:20.4, hilos:31},
+  {n:'Santo Domingo – El Carmen (48H)', v:72.92, e:'optimas', dist:38.3, hilos:35},
+  {n:'Santo Domingo – Patricia Pilar BCK', v:25.00, e:'alertas', dist:50.6, hilos:12},
+  {n:'Santo Domingo – La Concordia', v:4.17, e:'alertas', dist:54.7, hilos:2},
+  {n:'Santo Domingo – Valle Hermoso', v:85.42, e:'optimas', dist:42.6, hilos:41},
+  {n:'Valle Hermoso – Los Bancos', v:64.58, e:'optimas', dist:55.6, hilos:31},
+  {n:'Los Bancos – Mindo', v:45.83, e:'optimas', dist:25.6, hilos:22},
+  {n:'Mindo – Nanegalito', v:52.08, e:'optimas', dist:31.7, hilos:25},
+  {n:'Nanegalito – Pacto', v:43.75, e:'optimas', dist:28.5, hilos:21},
+  {n:'La Concordia – San Jacinto', v:54.17, e:'optimas', dist:33.2, hilos:26},
+  {n:'El Carmen – Pedernales Telconet 48H', v:58.33, e:'optimas', dist:101.5, hilos:28},
+  {n:'Puerto Quito – Las Golondrinas – Quinindé', v:70.83, e:'optimas', dist:62.0, hilos:34},
+  {n:'Pedro Vicente – Las Golondrinas', v:87.50, e:'optimas', dist:55.8, hilos:42},
+  {n:'Luz de América – Puerto Limón', v:58.33, e:'optimas', dist:12.6, hilos:28},
+  {n:'Luz de América – Santa María', v:64.58, e:'optimas', dist:41.3, hilos:31},
+  {n:'Santa María – Patricia Pilar', v:79.17, e:'optimas', dist:25.7, hilos:38},
+  {n:'Nuevo Israel – Puerto Limón', v:60.42, e:'optimas', dist:30.4, hilos:29},
+  {n:'Pacto – Apuela', v:87.50, e:'optimas', dist:72.0, hilos:42}
+];
+const STATUS_COLOR = { optimas: COLORS.teal, alertas: COLORS.amber, criticas: COLORS.red };
+
+function buildInterurbanaDataset(filter){
+  let rows = filter === 'todas' ? RUTAS.slice() : RUTAS.filter(r=>r.e===filter);
+  rows = rows.slice().sort((a,b)=>a.v-b.v);
+  return {
+    labels: rows.map(r=>r.n),
+    values: rows.map(r=>r.v),
+    colors: rows.map(r=>STATUS_COLOR[r.e])
+  };
+}
+
+function initInterurbana(){
+  if (charts.interurbana) return;
+  const d = buildInterurbanaDataset('todas');
+  const ctx = document.getElementById('chartInterurbana');
+  if (!ctx) return;
+  charts.interurbana = new Chart(ctx, {
+    type:'bar',
+    data:{ labels:d.labels, datasets:[{ data:d.values, backgroundColor:d.colors, borderRadius:4, barThickness:14 }] },
+    options:{
+      indexAxis:'y',
+      responsive:true, maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          callbacks:{
+            label: c => {
+              const r = RUTAS.find(item => item.n === c.label);
+              if (r) {
+                return [
+                  ` Disponibilidad: ${c.raw}%`,
+                  ` Hilos disponibles: ${r.hilos}`,
+                  ` Distancia: ${r.dist} km`
+                ];
+              }
+              return ` ${c.raw}% disponibilidad`;
+            }
+          }
+        }
+      },
+      scales:{
+        x:{ beginAtZero:true, max:100, ...gridOpt(), ticks:{ color:'#94a3b8', callback:v=>v+'%' } },
+        y:{ grid:{display:false}, ticks:{ color:'#e2e8f0', font:{size:11.5} }, border:{display:false} }
+      }
+    }
+  });
+  setInterurbanaFilter('todas');
+}
+
+function setInterurbanaFilter(f){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active', b.dataset.f===f));
+  document.querySelectorAll('#routeStatusGrid .status-bar').forEach(bar=>{
+    const isMatch = bar.dataset.status === f;
+    bar.classList.toggle('active', isMatch);
+    bar.classList.toggle('selected', isMatch);
+  });
+
+  if (!charts.interurbana) return;
+  const d = buildInterurbanaDataset(f);
+  charts.interurbana.data.labels = d.labels;
+  charts.interurbana.data.datasets[0].data = d.values;
+  charts.interurbana.data.datasets[0].backgroundColor = d.colors;
+  const rowH = f === 'todas' ? 18 : 36;
+  document.getElementById('interurbanaChartWrap').style.height = Math.max(200, d.labels.length * rowH) + 'px';
+  charts.interurbana.resize();
+  charts.interurbana.update();
+}
+
+function showRoutes(estado){
+  setInterurbanaFilter(estado);
+  const target = document.getElementById('interurbanaChartWrap');
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+const CASOS_CANCELACIONES = [
+  { motivo: 'INDISPONIBILIDAD SERVICIO DE INTERNET', total: 13, tipo: 'voluntaria' },
+  { motivo: 'PROBLEMAS ECONÓMICOS', total: 9, tipo: 'voluntaria' },
+  { motivo: 'SOLICITADO POR 3RA PERSONA', total: 8, tipo: 'voluntaria' },
+  { motivo: 'CAMBIO DE DOMICILIO', total: 7, tipo: 'voluntaria' },
+  { motivo: 'CLIENTE BLOQUEADO MAS DE 45 DÍAS', total: 7, tipo: 'administrativa' },
+  { motivo: 'CALAMIDAD DOMÉSTICA', total: 6, tipo: 'voluntaria' },
+  { motivo: 'VIAJE FUERA DEL PAIS', total: 6, tipo: 'voluntaria' },
+  { motivo: 'TRASLADO FUERA DE COBERTURA', total: 3, tipo: 'voluntaria' },
+  { motivo: 'CIERRE DEL NEGOCIO', total: 2, tipo: 'voluntaria' },
+  { motivo: 'MEJOR OFERTA DE LA COMPETENCIA', total: 2, tipo: 'voluntaria' },
+  { motivo: 'MIGRACIÓN DE TECNOLOGÍA', total: 0, tipo: 'transaccional' }
+];
+
+const TIPO_CANCELACION_COLOR = {
+  voluntaria: '#d66b7c',
+  administrativa: '#3b73a8',
+  transaccional: '#d4be5a'
+};
+
+const REVISITAS_HIPOTESIS = [
+  { hipotesis: 'CANCELACION POR CLIENTE NO CONTACTADO', casos: 16, color: '#2b1b78' },
+  { hipotesis: 'Roseta - Reparar fusión de hilo de FO', casos: 16, color: '#6b9ed4' },
+  { hipotesis: 'Cambio de modulo - caja de distribucion', casos: 15, color: '#82ccf0' },
+  { hipotesis: 'Corte Externo FO Acceso - causa de terceros', casos: 11, color: '#3aa88f' },
+  { hipotesis: 'Cliente solicita traslado', casos: 10, color: '#1b7a34' },
+  { hipotesis: 'Cambio de ONT en campo', casos: 8, color: '#9a9c28' },
+  { hipotesis: 'CANCELACION POR CLIENTE NO DEFERIDO', casos: 5, color: '#e0d278' },
+  { hipotesis: 'Caso duplicado/mal aperturado', casos: 4, color: '#69140e' },
+  { hipotesis: 'Problema masivo - cierre de caso individual', casos: 3, color: '#d46a7e' },
+  { hipotesis: 'Reparar fusión de hilo de FO en red de acceso', casos: 3, color: '#b5546b' },
+  { hipotesis: 'Atenuacion UM - mala conectorizacion caja', casos: 2, color: '#9c2766' },
+  { hipotesis: 'Atenuacion de UM', casos: 2, color: '#b84da3' },
+  { hipotesis: 'Migración por cambio de línea PON', casos: 2, color: '#2d238a' },
+  { hipotesis: 'Corte de pigtail dentro de la caja Dispersion', casos: 2, color: '#6ea2d6' }
+];
+
+function initSoporte(){
+  if (!charts.soporteCierre) {
+    const ctxSoporte = document.getElementById('chartSoporteCierre');
+    if (ctxSoporte) {
+      charts.soporteCierre = new Chart(ctxSoporte, {
+        type:'bar',
+        data:{
+          labels:['NL','EN','TN'],
+          datasets:[{ data:[90.2,87.4,81], backgroundColor:['#FF513D', '#059AED', '#6366f1'], borderRadius:6, maxBarThickness:60 }]
+        },
+        options:{
+          responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${c.raw}% cerrado en <4h`}} },
+          scales:{ y:{ beginAtZero:true, max:100, ...gridOpt(), ticks:{callback:v=>v+'%'} }, x:{ grid:{display:false}, ticks:{color:'#e2e8f0', font:{weight:600}}, border:{display:false} } }
+        }
+      });
+    }
+  }
+
+  if (!charts.casosCancelaciones) {
+    const ctxCancel = document.getElementById('chartCasosCancelaciones');
+    if (ctxCancel) {
+      const ordenados = CASOS_CANCELACIONES.slice().sort((a, b) => b.total - a.total);
+      charts.casosCancelaciones = new Chart(ctxCancel, {
+        type: 'bar',
+        data: {
+          labels: ordenados.map(item => item.motivo),
+          datasets: [{
+            label: 'Cancelaciones',
+            data: ordenados.map(item => item.total),
+            backgroundColor: ordenados.map(item => TIPO_CANCELACION_COLOR[item.tipo] || COLORS.blue),
+            borderRadius: 4,
+            barThickness: 16
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top',
+              labels: {
+                boxWidth: 10,
+                boxHeight: 10,
+                color: '#cbd5e1',
+                generateLabels: () => ([
+                  { text: 'VOLUNTARIA', fillStyle: TIPO_CANCELACION_COLOR.voluntaria, strokeStyle: TIPO_CANCELACION_COLOR.voluntaria },
+                  { text: 'ADMINISTRATIVA', fillStyle: TIPO_CANCELACION_COLOR.administrativa, strokeStyle: TIPO_CANCELACION_COLOR.administrativa },
+                  { text: 'TRANSACCIONAL', fillStyle: TIPO_CANCELACION_COLOR.transaccional, strokeStyle: TIPO_CANCELACION_COLOR.transaccional }
+                ])
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: c => {
+                  const item = ordenados[c.dataIndex];
+                  const tipoLabel = item ? item.tipo.toUpperCase() : '';
+                  return ` ${c.raw} casos (${tipoLabel})`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              ...gridOpt(),
+              ticks: { precision: 0, color: '#94a3b8' }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: '#e2e8f0', font: { size: 10.5 } },
+              border: { display: false }
+            }
+          }
+        }
+      });
+    }
+  }
+
+  if (!charts.revisitasHipotesis) {
+    const ctxRev = document.getElementById('chartRevisitasHipotesis');
+    if (ctxRev) {
+      const datosRev = REVISITAS_HIPOTESIS.slice().sort((a, b) => b.casos - a.casos);
+      charts.revisitasHipotesis = new Chart(ctxRev, {
+        type: 'bar',
+        data: {
+          labels: datosRev.map(d => d.hipotesis),
+          datasets: [{
+            label: '#CASOS',
+            data: datosRev.map(d => d.casos),
+            backgroundColor: datosRev.map(d => d.color),
+            borderRadius: 4,
+            barThickness: 18
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: c => ` ${c.raw} casos`
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              ...gridOpt(),
+              ticks: { precision: 0, color: '#94a3b8' },
+              title: {
+                display: true,
+                text: '#CASOS',
+                color: '#94a3b8',
+                font: { size: 11, weight: 600 }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: '#e2e8f0', font: { size: 11 } },
+              border: { display: false }
+            }
+          }
+        }
+      });
+    }
+  }
+}
+function initAnalisis(){
+  if(charts.operadores) return;
+  const ctxOp = document.getElementById('chartOperadores');
+  if(!ctxOp) return;
+  charts.operadores = new Chart(ctxOp, {
+    type:'bar',
+    data:{
+      labels:['Megadatos','Ecuanet','Telconet'],
+      datasets:[
+        {label:'Instalaciones nuevas', data:[268, 620, 9], backgroundColor:COLORS.blue, borderRadius:6},
+        {label:'Cancelaciones', data:[183, 396, 9], backgroundColor:COLORS.red, borderRadius:6}
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{position:'bottom', labels:{color:'#94a3b8'}}, tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.raw}`}} },
+      scales:{ y:{beginAtZero:true, ...gridOpt(), ticks:{precision:0}}, x:{grid:{display:false}, ticks:{color:'#e2e8f0', font:{weight:600}}, border:{display:false}} }
+    }
+  });
+}
+
+function goTab(tab){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id === 'panel-'+tab));
+
+  if (tab==='construccion') {
+    initConstruccion();
+    if(charts.constrBar) charts.constrBar.resize();
+    if(charts.constrDonut) charts.constrDonut.resize();
+  }
+  if (tab==='interurbana') {
+    initInterurbana();
+    if(charts.interurbana) charts.interurbana.resize();
+  }
+  if (tab==='soporte') {
+    initSoporte();
+    if(charts.soporteCierre) charts.soporteCierre.resize();
+  }
+  if (tab==='analisis') {
+    initAnalisis();
+    if(charts.operadores) charts.operadores.resize();
+  }
+}
+
+function openModal(src) {
+  const modal = document.getElementById('imageModal');
+  const modalImg = document.getElementById('modalImg');
+  modal.style.display = 'flex';
+  modalImg.src = src;
+}
+
+function closeModal() {
+  document.getElementById('imageModal').style.display = 'none';
+}
+
+const filterRow = document.getElementById('filterRow');
+if(filterRow){
+  filterRow.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    setInterurbanaFilter(btn.dataset.f);
+  });
+}
+
+initConstruccion();
+</script>
+</body>
+</html>
